@@ -26,12 +26,12 @@ function M.read_config()
     rsync = false,
   }
 
-  -- Try to read from nvim config directory first (new location)
-  local config_file = vim.fn.stdpath("config") .. "/.language-support"
+  -- Per-machine override first (~/.language-support, e.g. deployed by chezmoi on WSL
+  -- to turn off PHP/Rust there), then the repo default shipped in the config directory.
+  local config_file = vim.fn.expand("~/.language-support")
 
-  -- Fallback to old location if new location doesn't exist
   if not is_readable(config_file) then
-    config_file = vim.fn.expand("~/.language-support")
+    config_file = vim.fn.stdpath("config") .. "/.language-support"
   end
 
   -- Check if file not exists

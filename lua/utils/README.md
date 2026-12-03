@@ -16,6 +16,7 @@ NODEJS=true
 GO=false
 RUST=false
 PHP=false
+JAVA=false
 LUA=true
 RSYNC=false
 ```

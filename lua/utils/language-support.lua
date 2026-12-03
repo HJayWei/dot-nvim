@@ -22,6 +22,7 @@ function M.read_config()
     go = false,
     rust = false,
     php = false,
+    java = false,
     lua = true,
     rsync = false,
   }

@@ -59,6 +59,13 @@ return {
         })
       end
 
+      -- Java packages (configured in plugins/java.lua)
+      if lang_support.is_supported("java") then
+        vim.list_extend(ensure_installed, {
+          "jdtls",
+        })
+      end
+
       -- Lua packages
       if lang_support.is_supported("lua") then
         vim.list_extend(ensure_installed, {

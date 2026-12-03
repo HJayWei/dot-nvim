@@ -65,12 +65,15 @@ Tools are conditionally installed based on language availability:
 - **Rust** (if enabled): rust-analyzer, CodeLLDB
 - **JavaScript/TypeScript** (if Node.js enabled): vtsls, JS Debug Adapter, Prettier, Vetur VLS (Vue)
 - **Go** (if enabled): golangci-lint, gopls, delve, goimports, gofumpt, go-debug-adapter
+- **Java** (if enabled, off by default): jdtls. Needs `mise use -g java@temurin-25` to run; every temurin JDK installed by mise is registered as a project runtime (`temurin-21` → `JavaSE-21`)
 - **Lua** (if enabled): lua-language-server, StyLua
 - **Always installed**: bash-language-server, json-lsp, shellcheck, shfmt, markdown tools
 
 #### Treesitter Parsers
 
 Installed parsers: `c`, `lua`, `vim`, `vimdoc`, `javascript`, `typescript`, `tsx`, `json`, `html`, `css`, `bash`, `query`, `markdown`, `markdown_inline`, `blade`, `go`, `php`, `scss`, `vue`, `tmux`, `sql`, `rust`
+
+`java` is added only when Java is enabled (see `lua/plugins/java.lua`).
 
 ### 🎯 Custom Treesitter Queries
 
@@ -133,6 +136,7 @@ This configuration includes the following LazyVim extras:
 │   │   ├── diffview.lua              # Git diff viewer
 │   │   ├── extra-treesitter.lua      # Additional parsers
 │   │   ├── git-conflict.lua          # Conflict resolution
+│   │   ├── java.lua                  # Java: jdtls + parser (conditional)
 │   │   ├── lsp.lua                   # LSP configurations
 │   │   ├── mason-tool-installer.lua  # Dynamic tool installer
 │   │   ├── multi-cursor.lua          # Multiple cursors

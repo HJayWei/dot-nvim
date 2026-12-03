@@ -4,5 +4,6 @@ NODEJS=true
 GO=true
 RUST=true
 PHP=true
+JAVA=false
 LUA=true
 RSYNC=true
